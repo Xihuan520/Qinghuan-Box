@@ -128,7 +128,7 @@
   "project": "Proyecto",
   "core": "Núcleo",
   "tabAnimation": "Animación de pestañas",
-  "desc": "Una caja de herramientas de proxy de código abierto para jóvenes: enrutamiento por reglas, gestión de suscripciones, proxy por aplicación y visualización de solicitudes, todo local, sin anuncios ni recopilación de datos. El núcleo y la licencia GPL-3.0; desarrollado por Feng Qinghuan.",
+  "desc": "Una caja de herramientas de proxy para jóvenes: enrutamiento por reglas, gestión de suscripciones, proxy por aplicación y visualización de solicitudes, todo local, sin anuncios ni recopilación de datos, desarrollado por Feng Qinghuan.",
   "startVpn": "Iniciando VPN…",
   "stopVpn": "Deteniendo VPN…",
   "localNetworkDeniedTip": "Permiso de red local denegado: con la pila gvisor, la LAN no es accesible.",
@@ -1239,5 +1239,5 @@
   "httpConditionTip": "Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas.",
   "feedback": "Reportar un problema",
   "modifiedBy": "Por Feng Qinghuan",
-  "forkNotice": "Esta aplicación fue desarrollada por Feng Qinghuan bajo la licencia GPL-3.0. Los derechos de los componentes de terceros, como los iconos de las aplicaciones, pertenecen a sus respectivos autores. El código fuente modificado está publicado en GitHub."
+  "forkNotice": "Esta aplicación fue desarrollada por Feng Qinghuan. Los derechos de los componentes de terceros, como los iconos de la aplicación, pertenecen al autor."
 }

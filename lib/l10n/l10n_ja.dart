@@ -406,7 +406,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get desc =>
-      '若者向けのオープンソース代理ツールボックス：ルール振り分け、サブスクリプション管理、アプリごとのプロキシ、リクエストの可視化をすべてローカルで実行。広告なし、データ収集なし。コアと GPL-3.0 ライセンス、開発者：Feng Qinghuan（风清欢）。';
+      '若者向けのプロキシツールボックス：ルール振り分け、サブスクリプション管理、アプリごとのプロキシ、リクエストの可視化をすべてローカルで実行。広告なし、データ収集なし。開発者：Feng Qinghuan（风清欢）。';
 
   @override
   String get startVpn => 'VPNを起動しています…';
@@ -4095,5 +4095,5 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get forkNotice =>
-      '本アプリは Feng Qinghuan（风清欢）によって GPL-3.0 ライセンスのもと開発されました。アプリアイコンなどのサードパーティコンポーネントの著作権は各所有者に帰属します。変更後のソースコードは GitHub で公開されています。';
+      '本アプリは Feng Qinghuan（风清欢）によって開発されました。アプリアイコンなどのサードパーティコンポーネントの著作権は作者に帰属します。';
 }

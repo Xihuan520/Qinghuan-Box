@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/pages/error.dart';
+import 'package:fl_clash/views/splash_carousel.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rust_api/rust_api.dart';
@@ -32,6 +33,18 @@ void main() {
           );
         });
       };
+      // 先展示照片轮播（约 3 秒），与内核/数据初始化并行；
+      // 初始化更快时等待轮播结束，初始化更慢时停在最后一张等待。
+      final splashFinished = Completer<void>();
+      runApp(
+        SplashCarousel(
+          onFinished: () {
+            if (!splashFinished.isCompleted) {
+              splashFinished.complete();
+            }
+          },
+        ),
+      );
       try {
         await RustLib.init();
         final version = await system.init();
@@ -39,6 +52,7 @@ void main() {
         await FlClashHttpOverrides.trustCoreRoots();
         HttpOverrides.global = FlClashHttpOverrides(container);
         request.attach(container.read);
+        await splashFinished.future;
         runApp(
           UncontrolledProviderScope(
             container: container,
@@ -46,6 +60,9 @@ void main() {
           ),
         );
       } catch (e, s) {
+        if (!splashFinished.isCompleted) {
+          splashFinished.complete();
+        }
         runApp(initFailureApp(e, s));
         unawaited(window?.showInitFailure(onExit: _exitAfterInitFailure));
       }

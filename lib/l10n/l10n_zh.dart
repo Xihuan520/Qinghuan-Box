@@ -404,7 +404,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get desc =>
-      '一款为年轻人打造的开源代理工具箱：规则分流、订阅管理、应用分流、请求可视化，全部在本地运行，无广告、不收集数据。内核与 GPL-3.0 协议，由作者风清欢开发。';
+      '一款为年轻人打造的代理工具箱：规则分流、订阅管理、应用分流、请求可视化，全部在本地运行，无广告、不收集数据，由作者风清欢开发。';
 
   @override
   String get startVpn => '正在启动VPN…';
@@ -4047,6 +4047,5 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modifiedBy => '作者风清欢';
 
   @override
-  String get forkNotice =>
-      '本应用由作者风清欢开发，遵循 GPL-3.0 协议；应用图标等第三方组件的版权归原作者所有。修改后的源码已在 GitHub 公开。';
+  String get forkNotice => '本应用由作者风清欢开发，应用图标等第三方组件的版权归作者所有。';
 }

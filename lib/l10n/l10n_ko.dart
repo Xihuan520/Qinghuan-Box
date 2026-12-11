@@ -405,7 +405,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get desc =>
-      '젊은 사용자를 위한 오픈소스 프록시 도구상자: 규칙 기반 라우팅, 구독 관리, 앱별 프록시, 요청 시각화를 모두 로컬에서 실행하며 광고와 데이터 수집이 없습니다. 코어와 GPL-3.0 라이선스, 개발자 Feng Qinghuan.';
+      '젊은 사용자를 위한 프록시 도구상자: 규칙 기반 라우팅, 구독 관리, 앱별 프록시, 요청 시각화를 모두 로컬에서 실행하며 광고와 데이터 수집이 없습니다. 개발자 Feng Qinghuan.';
 
   @override
   String get startVpn => 'VPN 시작 중…';
@@ -4173,5 +4173,5 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get forkNotice =>
-      '이 앱은 Feng Qinghuan이(가) GPL-3.0 라이선스에 따라 개발했습니다. 앱 아이콘 등 타사 구성 요소의 저작권은 해당 소유자에게 있습니다. 수정된 소스 코드는 GitHub에 공개되어 있습니다.';
+      '이 앱은 Feng Qinghuan이(가) 개발했습니다. 앱 아이콘 등 타사 구성 요소의 저작권은 작성자에게 귀속됩니다.';
 }

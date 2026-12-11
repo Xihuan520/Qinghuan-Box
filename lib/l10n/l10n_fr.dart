@@ -426,7 +426,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get desc =>
-      'Une boîte à outils de proxy open source pour les jeunes : routage par règles, gestion des abonnements, proxy par application et visualisation des requêtes, le tout en local, sans publicité ni collecte de données. Le noyau et la licence GPL-3.0 ; développé par Feng Qinghuan.';
+      'Une boîte à outils de proxy pour les jeunes : routage par règles, gestion des abonnements, proxy par application et visualisation des requêtes, le tout en local, sans publicité ni collecte de données, développé par Feng Qinghuan.';
 
   @override
   String get startVpn => 'Démarrage du VPN…';
@@ -4350,5 +4350,5 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get forkNotice =>
-      'Cette application a été développée par Feng Qinghuan sous la licence GPL-3.0. Les droits des composants tiers, tels que les icônes d\'application, appartiennent à leurs auteurs respectifs. Le code source modifié est publié sur GitHub.';
+      'Cette application a été développée par Feng Qinghuan. Les droits des composants tiers, tels que les icônes d\'application, appartiennent à l\'auteur.';
 }

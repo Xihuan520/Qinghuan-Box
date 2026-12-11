@@ -38,7 +38,9 @@ const safeModeBuild = bool.fromEnvironment('SAFE_MODE');
 /// turning it on, so a check must take a form that tool reads.
 const rsFeature = false;
 
-const disclaimerVersion = 3;
+// 完整《用户协议、免责声明与政策附件》（Markdown 长文）替换原 10 条摘要，
+// 版本号递增以强制既有用户重新确认。
+const disclaimerVersion = 4;
 
 String _randomPipeId() {
   final random = Random.secure();

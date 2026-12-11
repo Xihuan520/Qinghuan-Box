@@ -1,10 +1,11 @@
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// True only after "Agree" and the restatement; any other way out declines.
 Future<bool> requestDisclaimerConsent() async {
@@ -15,53 +16,157 @@ Future<bool> requestDisclaimerConsent() async {
       false;
 }
 
-class DisclaimerView extends StatelessWidget {
+class DisclaimerView extends StatefulWidget {
   final bool requireConsent;
 
   const DisclaimerView({super.key, this.requireConsent = false});
 
-  static const _maxContentWidth = 720.0;
+  @override
+  State<DisclaimerView> createState() => _DisclaimerViewState();
+}
 
-  List<({String title, String content})> _terms(AppLocalizations l) => [
-    (
-      title: l.disclaimerSoftwareTitle,
-      content:
-          '${l.disclaimerSoftwareContent}\n\n${l.disclaimerNoServiceStatement}',
-    ),
-    (title: l.disclaimerUsageTitle, content: l.disclaimerUsageContent),
-    (
-      title: l.disclaimerResponsibilityTitle,
-      content: l.disclaimerResponsibilityContent,
-    ),
-    (
-      title: l.disclaimerThirdPartyTitle,
-      content: l.disclaimerThirdPartyContent,
-    ),
-    (title: l.disclaimerWarrantyTitle, content: l.disclaimerWarrantyContent),
-    (title: l.disclaimerLiabilityTitle, content: l.disclaimerLiabilityContent),
-    (title: l.disclaimerPrivacyTitle, content: l.disclaimerPrivacyContent),
-    (title: l.disclaimerLicenseTitle, content: l.disclaimerLicenseContent),
-    (title: l.disclaimerChangesTitle, content: l.disclaimerChangesContent),
-    (title: l.disclaimerAcceptTitle, content: l.disclaimerAcceptContent),
-  ];
+class _DisclaimerViewState extends State<DisclaimerView> {
+  // 完整《用户协议、免责声明与政策附件》（Markdown）。
+  static const _assetPath = 'assets/docs/disclaimer.md';
 
+  static const _maxContentWidth = 880.0;
   static const _mobileGutter = 16.0;
   static const _desktopGutter = 24.0;
-  static const _desktopTopPadding = 48.0;
+  static const _desktopTopPadding = 40.0;
 
-  ListView _buildBody({
-    required EdgeInsets padding,
-    required List<Widget> children,
-  }) {
+  String? _markdown;
+  Object? _loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMarkdown();
+  }
+
+  Future<void> _loadMarkdown() async {
+    try {
+      final data = await rootBundle.loadString(_assetPath);
+      if (mounted) {
+        setState(() => _markdown = data);
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() => _loadError = error);
+      }
+    }
+  }
+
+  Future<void> _openLink(String? href) async {
+    if (href == null || href.isEmpty) {
+      return;
+    }
+    final uri = Uri.tryParse(href);
+    if (uri == null) {
+      return;
+    }
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  MarkdownStyleSheet _buildStyleSheet(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final body = AppTextStyle.subheadline.of(context).copyWith(
+          color: colorScheme.onSurfaceVariant,
+          height: 1.75,
+        );
+    return MarkdownStyleSheet(
+      p: body,
+      h1: AppTextStyle.title2.of(context, emphasized: true).copyWith(
+            color: colorScheme.onSurface,
+            height: 1.35,
+          ),
+      h2: AppTextStyle.headline.of(context).copyWith(
+            color: colorScheme.onSurface,
+            height: 1.4,
+          ),
+      h3: body.copyWith(
+        fontWeight: FontWeight.w700,
+        color: colorScheme.onSurface,
+        height: 1.4,
+      ),
+      h4: body.copyWith(
+        fontWeight: FontWeight.w700,
+        color: colorScheme.onSurface,
+      ),
+      a: body.copyWith(
+        color: colorScheme.primary,
+        decoration: TextDecoration.underline,
+        decorationColor: colorScheme.primary,
+      ),
+      listBullet: body,
+      blockquote: body,
+      blockquoteDecoration: BoxDecoration(
+        color: context.raisedSurfaceLevel.colorOf(colorScheme),
+        borderRadius: BorderRadius.circular(12),
+        border: Border(
+          left: BorderSide(color: colorScheme.primary, width: 3),
+        ),
+      ),
+      blockquotePadding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      code: body.copyWith(
+        fontFamily: 'JetBrainsMono',
+        backgroundColor: context.raisedSurfaceLevel.colorOf(colorScheme),
+      ),
+      codeblockDecoration: BoxDecoration(
+        color: context.raisedSurfaceLevel.colorOf(colorScheme),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      horizontalRuleDecoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: colorScheme.outlineVariant, width: 1),
+        ),
+      ),
+      tableHead: body.copyWith(
+        fontWeight: FontWeight.w700,
+        color: colorScheme.onSurface,
+      ),
+      tableBody: body,
+      tableBorder: TableBorder.all(
+        color: colorScheme.outlineVariant,
+        width: 0.8,
+      ),
+      tableCellsPadding:
+          const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      tableColumnWidth: const FlexColumnWidth(),
+    );
+  }
+
+  Widget _buildBody(BuildContext context, {required EdgeInsets padding}) {
+    if (_loadError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            '协议内容加载失败，请稍后重试。',
+            style: AppTextStyle.subheadline
+                .of(context)
+                .copyWith(color: context.colorScheme.onSurfaceVariant),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    if (_markdown == null) {
+      // 本地 asset 读取通常在首帧内完成，无需额外加载指示器。
+      return const SizedBox.shrink();
+    }
     return ListView(
       padding: padding,
       children: [
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: children,
+            child: MarkdownBody(
+              data: _markdown!,
+              selectable: true,
+              styleSheet: _buildStyleSheet(context),
+              onTapLink: (text, href, title) => _openLink(href),
             ),
           ),
         ),
@@ -72,17 +177,18 @@ class DisclaimerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
-    final terms = _buildTerms(appLocalizations);
-    final body = _buildBody(
-      padding: const EdgeInsets.symmetric(horizontal: _mobileGutter).copyWith(
-        top: context.contentTopPadding,
-        // Below the terms the consent bar takes the system bar itself.
-        bottom: 32 + (requireConsent ? 0 : context.bottomInset),
-      ),
-      children: terms,
-    );
-    if (!requireConsent) {
-      return Scaffold(title: appLocalizations.disclaimer, body: body);
+    if (!widget.requireConsent) {
+      return Scaffold(
+        title: appLocalizations.disclaimer,
+        body: _buildBody(
+          context,
+          padding: const EdgeInsets.symmetric(horizontal: _mobileGutter)
+              .copyWith(
+            top: context.contentTopPadding,
+            bottom: context.bottomInset + 24,
+          ),
+        ),
+      );
     }
     return Consumer(
       builder: (context, ref, _) {
@@ -93,7 +199,15 @@ class DisclaimerView extends StatelessWidget {
               maxWidth: _maxContentWidth,
               gutter: _mobileGutter,
               compact: true,
-              child: body,
+              child: _buildBody(
+                context,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: _mobileGutter,
+                ).copyWith(
+                  top: context.contentTopPadding,
+                  bottom: 32,
+                ),
+              ),
             ),
           );
         }
@@ -105,152 +219,18 @@ class DisclaimerView extends StatelessWidget {
               gutter: _desktopGutter,
               compact: false,
               child: _buildBody(
+                context,
                 padding: const EdgeInsets.fromLTRB(
                   _desktopGutter,
                   _desktopTopPadding,
                   _desktopGutter,
                   32,
                 ),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: Text(
-                      appLocalizations.disclaimer,
-                      style: AppTextStyle.title2.of(context, emphasized: true),
-                    ),
-                  ),
-                  ...terms,
-                ],
               ),
             ),
           ),
         );
       },
-    );
-  }
-
-  List<Widget> _buildTerms(AppLocalizations appLocalizations) {
-    return [
-      _DisclaimerIntro(text: appLocalizations.disclaimerDesc),
-      for (final (index, term) in _terms(appLocalizations).indexed)
-        _DisclaimerTerm(
-          index: index + 1,
-          title: term.title,
-          content: term.content,
-        ),
-    ];
-  }
-}
-
-class _DisclaimerIntro extends StatelessWidget {
-  final String text;
-
-  const _DisclaimerIntro({required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        color: context.raisedSurfaceLevel.colorOf(colorScheme),
-        shape: AppShape.xl,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            GlyphIcon(AppGlyphs.gavel, size: 28, color: colorScheme.primary),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                text,
-                style: AppTextStyle.subheadline
-                    .of(context)
-                    .copyWith(color: colorScheme.onSurfaceVariant, height: 1.6),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DisclaimerTerm extends StatelessWidget {
-  final int index;
-  final String title;
-  final String content;
-
-  const _DisclaimerTerm({
-    required this.index,
-    required this.title,
-    required this.content,
-  });
-
-  static const _badgeSize = 28.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(top: 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              DecoratedBox(
-                decoration: ShapeDecoration(
-                  color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                  shape: AppShape.full,
-                ),
-                child: SizedBox.square(
-                  dimension: _badgeSize,
-                  child: Center(
-                    child: Text(
-                      '$index',
-                      style: AppTextStyle.caption1
-                          .of(context, emphasized: true)
-                          .copyWith(color: colorScheme.onSurfaceVariant),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(title, style: AppTextStyle.headline.of(context)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _TermParagraphs(content),
-        ],
-      ),
-    );
-  }
-}
-
-class _TermParagraphs extends StatelessWidget {
-  final String text;
-
-  const _TermParagraphs(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    final style = AppTextStyle.subheadline
-        .of(context)
-        .copyWith(color: context.colorScheme.onSurfaceVariant, height: 1.6);
-    final paragraphs = text.split('\n\n');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (index, paragraph) in paragraphs.indexed)
-          Padding(
-            padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-            child: Text(paragraph, style: style),
-          ),
-      ],
     );
   }
 }

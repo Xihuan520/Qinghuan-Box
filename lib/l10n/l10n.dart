@@ -887,7 +887,7 @@ abstract class AppLocalizations {
   /// No description provided for @desc.
   ///
   /// In en, this message translates to:
-  /// **'An open-source proxy toolbox for young users: rule routing, subscription management, per-app proxy and request visualization, all running locally, ad-free and without data collection. The core and GPL-3.0 license; developed by Feng Qinghuan.'**
+  /// **'A proxy toolbox for young users: rule routing, subscription management, per-app proxy and request visualization, all running locally, ad-free and without data collection, developed by Feng Qinghuan.'**
   String get desc;
 
   /// No description provided for @startVpn.
@@ -7553,7 +7553,7 @@ abstract class AppLocalizations {
   /// No description provided for @forkNotice.
   ///
   /// In en, this message translates to:
-  /// **'This app is developed by Feng Qinghuan under the GPL-3.0 license. Copyrights of third-party components such as app icons belong to their respective owners. The modified source code is published on GitHub.'**
+  /// **'This app is developed by Feng Qinghuan. Copyrights of third-party components such as app icons belong to the author.'**
   String get forkNotice;
 }
 

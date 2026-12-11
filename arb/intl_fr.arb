@@ -128,7 +128,7 @@
   "project": "Projet",
   "core": "Cœur",
   "tabAnimation": "Animation des onglets",
-  "desc": "Une boîte à outils de proxy open source pour les jeunes : routage par règles, gestion des abonnements, proxy par application et visualisation des requêtes, le tout en local, sans publicité ni collecte de données. Le noyau et la licence GPL-3.0 ; développé par Feng Qinghuan.",
+  "desc": "Une boîte à outils de proxy pour les jeunes : routage par règles, gestion des abonnements, proxy par application et visualisation des requêtes, le tout en local, sans publicité ni collecte de données, développé par Feng Qinghuan.",
   "startVpn": "Démarrage du VPN…",
   "stopVpn": "Arrêt du VPN…",
   "localNetworkDeniedTip": "Autorisation du réseau local refusée : la pile gvisor est utilisée, le LAN est inaccessible.",
@@ -1239,5 +1239,5 @@
   "httpConditionTip": "Les conditions d’un même champ en demandent une seule, celles de champs différents toutes.",
   "feedback": "Report an issue",
   "modifiedBy": "Par Feng Qinghuan",
-  "forkNotice": "Cette application a été développée par Feng Qinghuan sous la licence GPL-3.0. Les droits des composants tiers, tels que les icônes d'application, appartiennent à leurs auteurs respectifs. Le code source modifié est publié sur GitHub."
+  "forkNotice": "Cette application a été développée par Feng Qinghuan. Les droits des composants tiers, tels que les icônes d'application, appartiennent à l'auteur."
 }
