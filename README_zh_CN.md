@@ -133,3 +133,13 @@ Android 构建产物位于 `build/app/outputs/flutter-apk/`。Go 内核与 Rust 
 ---
 
 如果这个项目对你有帮助，欢迎点一个 Star ⭐。
+
+---
+
+## 版权声明
+
+Copyright © 2026 风清欢（Qinghuan Box，GitHub：[Xihuan520](https://github.com/Xihuan520)）。保留所有权利（All Rights Reserved）。
+
+- 除 GPL-3.0 等开源许可明确授予的权利外，本项目的其他权利由作者保留；未经书面许可，不得擅自复制、修改、传播、反向工程或用于商业用途。
+- 本项目基于 [GPL-3.0](LICENSE) 开源，使用、修改与再分发须遵守 GPL-3.0 条款，完整许可文本见 [LICENSE](LICENSE)。
+- 上游 FlClash、mihomo（Clash.Meta）及其他第三方组件的版权归各自原作者所有，相关许可与版权声明保留在对应源文件中。

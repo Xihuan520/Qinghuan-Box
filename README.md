@@ -133,3 +133,13 @@ Feng Qinghuan (GitHub: [Xihuan520](https://github.com/Xihuan520))
 ---
 
 If this project helps you, consider giving it a Star ⭐.
+
+---
+
+## Copyright Notice
+
+Copyright © 2026 Feng Qinghuan (Qinghuan Box, GitHub: [Xihuan520](https://github.com/Xihuan520)). All rights reserved.
+
+- Except for the rights expressly granted under GPL-3.0 and other applicable open-source licenses, all other rights are reserved by the author.
+- This project is licensed under the [GPL-3.0](LICENSE); use, modification and redistribution are subject to its terms. See [LICENSE](LICENSE) for the full text.
+- Copyrights of upstream FlClash, mihomo (Clash.Meta) and other third-party components belong to their respective authors; their license and copyright notices remain in the corresponding source files.
