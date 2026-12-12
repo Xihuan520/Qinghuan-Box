@@ -80,6 +80,10 @@ class Scaffold extends StatefulWidget {
   final bool? resizeToAvoidBottomInset;
   final VoidCallback? backAction;
 
+  /// Whether the leading (back/close) button is shown. Set false on a
+  /// forced-consent page where the only way out is the explicit exit action.
+  final bool showLeading;
+
   /// Puts the toggle of the sort mode in the bar.
   final bool canSort;
 
@@ -107,6 +111,7 @@ class Scaffold extends StatefulWidget {
     this.header,
     this.resizeToAvoidBottomInset,
     this.canSort = false,
+    this.showLeading = true,
   });
 
   @override
@@ -504,6 +509,9 @@ class ScaffoldState extends State<Scaffold>
     VoidCallback? backAction, {
     required _SheetPop? pop,
   }) {
+    if (!widget.showLeading) {
+      return null;
+    }
     if (pop != null) {
       if (pop.atFoot) {
         return null;

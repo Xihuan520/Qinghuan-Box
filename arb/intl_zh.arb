@@ -370,7 +370,7 @@
   "actionDelayTest": "测试全部延迟",
   "actionUpdateProfiles": "更新全部配置",
   "disclaimer": "免责声明",
-  "disclaimerDesc": "欢迎使用清欢盒子。开始前请花一分钟读完这份说明；点击“同意”即表示你已阅读并理解。不想继续可以点“退出”。",
+  "disclaimerDesc": "欢迎使用 Qinghuan Box。开始前请花一分钟读完这份说明；点击“同意”即表示你已阅读并理解。不想继续可以点“退出”。",
   "disclaimerSoftwareTitle": "这是什么",
   "disclaimerSoftwareContent": "Qinghuan Box 是一款开源的本地代理工具箱，基于开源内核开发，遵循 GPL-3.0 协议，由作者风清欢维护。软件提供规则分流、订阅管理、应用分流、请求可视化等功能，全部在本地运行，无广告、不收集数据。",
   "disclaimerNoServiceStatement": "本软件不提供任何代理节点，订阅链接需自行向服务商购买获取。",
@@ -1239,5 +1239,5 @@
   "httpConditionTip": "同一字段的条件满足其一即可，不同字段的都要满足。",
   "feedback": "问题反馈",
   "modifiedBy": "作者风清欢",
-  "forkNotice": "本应用由作者风清欢开发，应用图标等第三方组件的版权归作者所有。"
+  "forkNotice": "© 2026 风清欢（Qinghuan Box）保留所有权利。应用图标等第三方组件的版权归原作者所有。"
 }

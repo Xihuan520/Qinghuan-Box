@@ -25,11 +25,12 @@ class AboutView extends ConsumerWidget {
     Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
   ];
 
-  // 界面精简开关：隐藏「更新渠道」「更多链接（项目/内核/反馈）」「开源致谢」。
+  // 界面精简开关：隐藏「更新渠道」「更多链接（项目/内核/反馈）」「开源致谢」「GPL 徽章」。
   // 仅隐藏界面入口，源码中的版权与署名声明仍保留。
   static const _showUpdateChannel = false;
   static const _showMoreLinks = false;
   static const _showContributors = false;
+  static const _showLicenseBadge = false;
 
   Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
     if (ref.read(loadingProvider(LoadingTag.checkUpdate))) return;
@@ -246,11 +247,12 @@ class _AboutHero extends StatelessWidget {
                 color: colorScheme.primary,
                 foregroundColor: colorScheme.onPrimary,
               ),
-              _Pill(
-                label: 'GPL-3.0',
-                color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                foregroundColor: colorScheme.onSurfaceVariant,
-              ),
+              if (AboutView._showLicenseBadge)
+                _Pill(
+                  label: 'GPL-3.0',
+                  color: context.raisedSurfaceLevel.colorOf(colorScheme),
+                  foregroundColor: colorScheme.onSurfaceVariant,
+                ),
               _Pill(
                 label: appLocalizations.modifiedBy,
                 color: context.raisedSurfaceLevel.colorOf(colorScheme),

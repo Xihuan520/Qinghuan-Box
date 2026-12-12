@@ -180,6 +180,8 @@ class _DisclaimerViewState extends State<DisclaimerView> {
     if (!widget.requireConsent) {
       return Scaffold(
         title: appLocalizations.disclaimer,
+        // 隐藏标题旁的返回箭头，仅保留“免责声明”标题；系统返回键/手势仍可退出。
+        showLeading: false,
         body: _buildBody(
           context,
           padding: const EdgeInsets.symmetric(horizontal: _mobileGutter)
@@ -195,6 +197,8 @@ class _DisclaimerViewState extends State<DisclaimerView> {
         if (ref.watch(isMobileViewProvider)) {
           return Scaffold(
             title: appLocalizations.disclaimer,
+            // 强制同意页不显示返回箭头，只能“退出”或“同意”。
+            showLeading: false,
             body: _ConsentLayout(
               maxWidth: _maxContentWidth,
               gutter: _mobileGutter,

@@ -1148,7 +1148,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      '欢迎使用清欢盒子。开始前请花一分钟读完这份说明；点击“同意”即表示你已阅读并理解。不想继续可以点“退出”。';
+      '欢迎使用 Qinghuan Box。开始前请花一分钟读完这份说明；点击“同意”即表示你已阅读并理解。不想继续可以点“退出”。';
 
   @override
   String get disclaimerSoftwareTitle => '这是什么';
@@ -4047,5 +4047,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modifiedBy => '作者风清欢';
 
   @override
-  String get forkNotice => '本应用由作者风清欢开发，应用图标等第三方组件的版权归作者所有。';
+  String get forkNotice =>
+      '© 2026 风清欢（Qinghuan Box）保留所有权利。应用图标等第三方组件的版权归原作者所有。';
 }

@@ -120,10 +120,11 @@ class AppEnvManager extends ConsumerWidget {
     if (safeMode) {
       return 'SAFE MODE';
     }
-    if (!globalState.isPre) {
-      return null;
+    // Qinghuan Box：release 包不显示 PRE/环境角标；仅 debug 构建保留 DEBUG 提示。
+    if (kDebugMode && globalState.isPre) {
+      return 'DEBUG';
     }
-    return kDebugMode ? 'DEBUG' : globalState.appEnv.toUpperCase();
+    return null;
   }
 
   @override

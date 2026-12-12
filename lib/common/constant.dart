@@ -9,7 +9,7 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter/widgets.dart';
 
-const appName = '清欢盒子';
+const appName = 'Qinghuan Box';
 const aboutBrandName = 'Qinghuan Box';
 const appHelperService = 'FlClashHelperService';
 const coreManifestName = 'manifest.json';
