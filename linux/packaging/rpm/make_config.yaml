@@ -1,7 +1,8 @@
-display_name: FlClash
+display_name: Qinghuan Box
+package_name: qinghuan-box
 
-packager: chen08209
-packagerEmail: chen08209@gmail.com
+packager: 风清欢
+packagerEmail: 624015796@qq.com
 license: Other
 
 priority: optional
@@ -36,12 +37,12 @@ supported_mime_type:
   - x-scheme-handler/flclash
 
 keywords:
-  - FlClash
+  - Qinghuan Box
   - Clash
   - ClashMeta
   - Proxy
 
-generic_name: FlClash
+generic_name: Qinghuan Box
 
 group: Applications/Internet
 
